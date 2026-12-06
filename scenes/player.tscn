@@ -18,3 +18,8 @@ texture = ExtResource("1_3vyb7")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1407316918]
 position = Vector2(9, -83)
 shape = SubResource("RectangleShape2D_i6r1d")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=980149188]
+position = Vector2(9, -55)
+target_position = Vector2(-49, 2)
+collision_mask = 2

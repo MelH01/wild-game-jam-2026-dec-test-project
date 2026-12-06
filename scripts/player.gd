@@ -1,6 +1,7 @@
 extends CharacterBody2D
 
-@onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var sprite_2d: Sprite2D = $Sprite2D #sprite
+@onready var ray_cast_2d: RayCast2D = $RayCast2D #climb detection
 
 @export_group("Movement")
 @export var speed: float = 300.0
@@ -21,10 +22,15 @@ extends CharacterBody2D
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 
+var climb: bool = false
 
 func _physics_process(delta): #delta to keep constistence regardless of framerate
+	# Handle climb
+	climb = ray_cast_2d.is_colliding()
+	
+	
 	# Gravity
-	if not is_on_floor():
+	if not is_on_floor() and not climb:
 		if velocity.y > 0 and Input.is_action_pressed("jump"):
 			# Gliding
 			velocity.y += gravity * glide_gravity_multiplier * delta
@@ -56,22 +62,29 @@ func _physics_process(delta): #delta to keep constistence regardless of framerat
 		coyote_timer = 0.0
 	
 	
+	# Movement
 	# Get input direction
 	var dir = Input.get_axis("move_left", "move_right")
 	
-	#flip character sprite
+	# Flip character sprite
 	if dir > 0:
 		sprite_2d.flip_h = true
+		ray_cast_2d.target_position = Vector2(50,0)
 	elif dir < 0:
 		sprite_2d.flip_h = false
+		ray_cast_2d.target_position = Vector2(-50,0)
 	
 	if dir:
-		velocity.x = move_toward(velocity.x, dir * speed, acceleration * delta)
+		if climb:
+			velocity.y = move_toward(velocity.y, -dir * speed, acceleration * delta)
+		else:
+			velocity.x = move_toward(velocity.x, dir * speed, acceleration * delta)
 	else:
 		if is_on_floor():
 			velocity.x = move_toward(velocity.x, 0, friction * delta)
 		else:
 			velocity.x = move_toward(velocity.x, 0, air_friction * delta)
+	
 
 	move_and_slide()
 

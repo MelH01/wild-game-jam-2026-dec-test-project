@@ -32,15 +32,17 @@ shape = SubResource("RectangleShape2D_8ke12")
 debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)
 
 [node name="Box2" type="StaticBody2D" parent="." unique_id=1827581127]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box2" unique_id=174075805]
 position = Vector2(108, -34)
 shape = SubResource("RectangleShape2D_8ke12")
-debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)
+debug_color = Color(0.23902562, 0.6149028, 0.47649628, 1)
 
 [node name="Box3" type="StaticBody2D" parent="." unique_id=692264633]
+collision_layer = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Box3" unique_id=1473109360]
 position = Vector2(108, -102)
 shape = SubResource("RectangleShape2D_8ke12")
-debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)
+debug_color = Color(0.37972757, 0.59200734, 0.4603572, 1)

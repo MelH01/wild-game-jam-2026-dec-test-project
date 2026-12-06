@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://6oghar5taqxe"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_07r3l"]
+
+[node name="DebuggCanvas" type="Node2D" unique_id=1218776405]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=645650055]
+layer = 10
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=693328319]
+offset_right = 396.0
+offset_bottom = 23.0
+text = "Actions"
+label_settings = SubResource("LabelSettings_07r3l")

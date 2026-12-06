@@ -45,6 +45,11 @@ jump={
 ]
 }
 
+[layer_names]
+
+2d_physics/layer_1="normals"
+2d_physics/layer_2="climbable"
+
 [physics]
 
 3d/physics_engine="Jolt Physics"
