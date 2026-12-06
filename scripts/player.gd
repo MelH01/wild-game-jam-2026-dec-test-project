@@ -14,14 +14,24 @@ extends CharacterBody2D
 @export var coyote_time: float = 0.12
 @export var jump_buffer_time: float = 0.12
 
+@export_group("Gliding")
+@export var glide_gravity_multiplier: float = 0.25
+@export var glide_fall_speed: float = 100.0
+
 var coyote_timer: float = 0.0
 var jump_buffer_timer: float = 0.0
 
 
 func _physics_process(delta): #delta to keep constistence regardless of framerate
-	#Add gravity
+	# Gravity
 	if not is_on_floor():
-		velocity.y += gravity * delta
+		if velocity.y > 0 and Input.is_action_pressed("jump"):
+			# Gliding
+			velocity.y += gravity * glide_gravity_multiplier * delta
+			velocity.y = minf(velocity.y, glide_fall_speed)
+		else:
+			# Normal gravity
+			velocity.y += gravity * delta
 
 
 	#Handle jump
