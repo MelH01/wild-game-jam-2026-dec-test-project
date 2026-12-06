@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://dm6ywwu8iksip"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_7iytn"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_87bxw"]
+size = Vector2(311, 173)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8ke12"]
+size = Vector2(71, 69)
+
+[node name="PilotLevel" type="Node2D" unique_id=1374871978]
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1512155243]
+position = Vector2(0, 12)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=197069576]
+position = Vector2(0, -8)
+shape = SubResource("WorldBoundaryShape2D_7iytn")
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=1056483113]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1584120817]
+position = Vector2(0, 85.5)
+shape = SubResource("RectangleShape2D_87bxw")
+debug_color = Color(0.7885934, 0.40948474, 0.3696956, 1)
+
+[node name="Box" type="StaticBody2D" parent="." unique_id=811089224]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box" unique_id=820611064]
+position = Vector2(-103, -34)
+shape = SubResource("RectangleShape2D_8ke12")
+debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)
+
+[node name="Box2" type="StaticBody2D" parent="." unique_id=1827581127]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box2" unique_id=174075805]
+position = Vector2(108, -34)
+shape = SubResource("RectangleShape2D_8ke12")
+debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)
+
+[node name="Box3" type="StaticBody2D" parent="." unique_id=692264633]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Box3" unique_id=1473109360]
+position = Vector2(108, -102)
+shape = SubResource("RectangleShape2D_8ke12")
+debug_color = Color(0.41926393, 0.5221517, 0.8130728, 1)

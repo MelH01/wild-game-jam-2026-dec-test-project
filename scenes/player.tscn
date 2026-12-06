@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://uttmincjjlm6"]
+
+[ext_resource type="Texture2D" uid="uid://dbo4dvu7ep1w8" path="res://assets/eastern-gray-squirrel.webp" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://dvlxpqb2hrs82" path="res://scripts/player.gd" id="1_g2els"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6r1d"]
+size = Vector2(76, 76)
+
+[node name="Player" type="CharacterBody2D" unique_id=1555948838]
+position = Vector2(-7, 45)
+script = ExtResource("1_g2els")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1429663411]
+position = Vector2(8, -89)
+scale = Vector2(0.125, 0.13843748)
+texture = ExtResource("1_3vyb7")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1407316918]
+position = Vector2(9, -83)
+shape = SubResource("RectangleShape2D_i6r1d")
