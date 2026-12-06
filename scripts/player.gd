@@ -48,6 +48,13 @@ func _physics_process(delta): #delta to keep constistence regardless of framerat
 	
 	# Get input direction
 	var dir = Input.get_axis("move_left", "move_right")
+	
+	#flip character sprite
+	if dir > 0:
+		sprite_2d.flip_h = true
+	elif dir < 0:
+		sprite_2d.flip_h = false
+	
 	if dir:
 		velocity.x = move_toward(velocity.x, dir * speed, acceleration * delta)
 	else:
