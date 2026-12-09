@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://d31851ca00chu"]
+
+[ext_resource type="PackedScene" uid="uid://31xl67t3pmsc" path="res://scenes/Test_level/box.tscn" id="1_kjg6g"]
+[ext_resource type="PackedScene" uid="uid://btduafw5aqj3n" path="res://scenes/Test_level/climbable.tscn" id="2_5a8i6"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i6r1d"]
+
+[node name="Level" type="Node2D" unique_id=1341426180]
+
+[node name="Box" parent="." unique_id=215136572 instance=ExtResource("1_kjg6g")]
+position = Vector2(-30109.002, -10600)
+scale = Vector2(-164.05658, -156.82915)
+
+[node name="Box2" parent="." unique_id=1153397974 instance=ExtResource("1_kjg6g")]
+position = Vector2(-11677, -0.00024414063)
+scale = Vector2(-94.4431, 102.819725)
+
+[node name="Box3" parent="." unique_id=1724768833 instance=ExtResource("1_kjg6g")]
+position = Vector2(23267.002, 0)
+scale = Vector2(127.00119, 305.113)
+
+[node name="Climbable" parent="." unique_id=2107825049 instance=ExtResource("2_5a8i6")]
+position = Vector2(19364, -17898)
+scale = Vector2(54.819687, 100.298256)
+
+[node name="Climbable2" parent="." unique_id=1291056506 instance=ExtResource("2_5a8i6")]
+position = Vector2(27282, -4308.0005)
+scale = Vector2(34.07973, -68.45646)
+
+[node name="Floor" type="StaticBody2D" parent="." unique_id=585869175]
+scale = Vector2(2923.402, 703.78107)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Floor" unique_id=1316417303]
+shape = SubResource("WorldBoundaryShape2D_i6r1d")

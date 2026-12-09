@@ -15,5 +15,5 @@ scale = Vector2(0.9572492, 1.6980448)
 position_smoothing_enabled = true
 
 [node name="PilotLevel" parent="." unique_id=1374871978 instance=ExtResource("2_mr57u")]
-position = Vector2(-1, 34.000004)
-scale = Vector2(5.5878816, 1.070934)
+position = Vector2(-1, 38.000008)
+scale = Vector2(6.0877495, 3.86438)

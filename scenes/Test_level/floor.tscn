@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1w5101aief46"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_i6r1d"]
+
+[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_i6r1d"]
+
+[node name="Floor" type="Node2D" unique_id=1378897883]
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1260376031]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=455391658]
+shape = SubResource("WorldBoundaryShape2D_i6r1d")
+
+[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1466425881]
+position = Vector2(0, 6.0000005)
+scale = Vector2(522.1626, -13.935315)
+texture = SubResource("PlaceholderTexture2D_i6r1d")

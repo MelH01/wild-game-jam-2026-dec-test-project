@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://btduafw5aqj3n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_i6r1d"]
+size = Vector2(20, 179)
+
+[node name="Climbable" type="Node2D" unique_id=2107825049]
+visibility_layer = 3
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1730062500]
+visibility_layer = 2
+position = Vector2(0, 79.5)
+shape = SubResource("RectangleShape2D_i6r1d")
+debug_color = Color(0.12539184, 0.628256, 0.44969255, 0.41960785)
